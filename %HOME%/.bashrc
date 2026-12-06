@@ -91,7 +91,9 @@ alias egrep='egrep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias grep='grep --color=auto'
 
-alias ls='LC_COLLATE=C ls --almost-all -l --human-readable --color=auto'
+# LC_COLLATE=C so that the output is sorted for normal people (i.e. dotfiles
+# are at the start instead of somewhere in the middle).
+alias ls='LC_COLLATE=C ls --almost-all -l --human-readable --color=auto --group-directories-first'
 alias dir='ls --format=vertical'
 
 alias less='less --ignore-case --line-numbers --RAW-CONTROL-CHARS'
