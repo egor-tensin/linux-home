@@ -132,7 +132,7 @@ clone() (
             host='github.com'
             ;;
         bb)
-            host='bitbucket.org'
+            host='ssh.bitbucket.org'
             ;;
         *)
             echo "${FUNCNAME[0]}: invalid host: $host" >&2
