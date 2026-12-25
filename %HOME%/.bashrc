@@ -54,7 +54,6 @@ _bash_includes
 set -o pipefail
 
 shopt -s autocd
-shopt -s checkwinsize
 shopt -s dotglob
 shopt -s histappend
 shopt -s nullglob
