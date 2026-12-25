@@ -13,6 +13,10 @@ esac
 # Solarized (light):
 PS1="\[\e[1;35m\]\h\[\e[m\] \[\e[1;36m\]\W\[\e[m\] # \[$(tput sgr0)\]"
 
+# Sort file names in a sane way (dotfiles are at the start instead of somewhere
+# in the middle, capitalized entries first, etc.)
+export LC_COLLATE=C
+
 # -----------------------------------------------------------------------------
 # Command history
 # -----------------------------------------------------------------------------
@@ -102,9 +106,7 @@ alias egrep='egrep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias grep='grep --color=auto'
 
-# LC_COLLATE=C so that the output is sorted for normal people (i.e. dotfiles
-# are at the start instead of somewhere in the middle).
-alias ls='LC_COLLATE=C ls --almost-all -l --human-readable --color=auto --group-directories-first'
+alias ls='ls --almost-all -l --human-readable --color=auto --group-directories-first'
 alias dir='ls --format=vertical'
 
 alias less='less --ignore-case --line-numbers --RAW-CONTROL-CHARS'
