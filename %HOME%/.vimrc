@@ -29,6 +29,11 @@ filetype indent on
 " C++'s public/private/protected keywords don't increase indentation level.
 set cinoptions+=g0
 
+" I'm tired of the crazy built-in indentation for .tex files, turn it off:
+autocmd FileType tex setlocal autoindent nosmartindent nocindent indentexpr=
+" Also, allow longer sentences, it's not code.
+autocmd FileType tex setlocal colorcolumn=120
+
 " -----------------------------------------------------------------------------
 " User interface
 " -----------------------------------------------------------------------------
