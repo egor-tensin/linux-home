@@ -16,12 +16,15 @@ PS1="\[\e[1;35m\]\h\[\e[m\] \[\e[1;36m\]\W\[\e[m\] # \[$(tput sgr0)\]"
 # -----------------------------------------------------------------------------
 # Command history
 # -----------------------------------------------------------------------------
+
 # `echo "!)"` doesn't work otherwise (namely, in third-party scripts):
 set +o histexpand
 
 export HISTCONTROL=ignoredups
 export HISTFILESIZE=20000
 export HISTSIZE=20000
+
+shopt -s histappend
 
 # -----------------------------------------------------------------------------
 # Includes
@@ -34,8 +37,18 @@ _bash_func_prelude() {
 }
 
 _bash_includes() {
+    local -a files=(
+        file
+        text
+        arch
+        cxx
+        distr
+        git
+        net
+        path
+    )
     local file
-    for file in file text arch cxx distr git net path; do
+    for file in ${files[@]+"${files[@]}"}; do
         [ -r "$HOME/.bash_utils/$file.sh" ] && source "$HOME/.bash_utils/$file.sh"
     done
 }
@@ -50,14 +63,13 @@ _bash_includes
 
 # Too many third-party scripts stop working w/ nounset enabled :-(
 #set -o nounset
-
 set -o pipefail
 
 shopt -s autocd
+
 shopt -s dotglob
-shopt -s histappend
-shopt -s nullglob
 shopt -s nocaseglob
+shopt -s nullglob
 
 complete -r
 
