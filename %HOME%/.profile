@@ -84,8 +84,6 @@ python_setup() {
 
 python_setup python3 python
 
-[ -r "$HOME/.pythonrc" ] && export PYTHONSTARTUP="$HOME/.pythonrc"
-
 pyenv_setup() {
     local pyenv_init
 
