@@ -155,26 +155,8 @@ _bash_inside_nnn() {
     [ -n "$NNNLVL" ] && [ "${NNNLVL:-0}" -ge 1 ]
 }
 
-# nnn: print selected paths.
+# Print selected paths.
 alias ncp="cat ${NNN_SEL:-${XDG_CONFIG_HOME:-$HOME/.config}/nnn/.selection} | tr '\0' '\n'"
-
-# nnn: like quitcd.bash_zsh, but better.
-n() {
-    _bash_inside_nnn && exit
-
-    export NNN_TMPFILE="${XDG_CONFIG_HOME:-$HOME/.config}/nnn/.lastd"
-
-    /usr/bin/nnn "$@"
-
-    if [ -f "$NNN_TMPFILE" ]; then
-        . "$NNN_TMPFILE"
-        rm -f -- "$NNN_TMPFILE" > /dev/null
-    fi
-}
-
-nnn() {
-    n "$@"
-}
 
 # -----------------------------------------------------------------------------
 # tmux
@@ -194,9 +176,7 @@ _bash_multiplexed() {
 
 if _bash_multiplexed && ! _bash_inside_nnn && _bash_local_terminal; then
     # Launch nnn automatically in tmux, except when I'm inside a ssh session.
-    # `which` instead of the normal `command -v` here because we need the
-    # actual external executable, not the function defined above.
-    which nnn &> /dev/null && exec nnn
+    command -v nnn &> /dev/null && exec nnn
 fi
 
 # tmux: start automatically.
